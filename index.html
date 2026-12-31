@@ -4,90 +4,387 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Servicell ROMA | Servicio Técnico Android y PC en Santa Fe</title>
-  <meta name="description" content="Servicell ROMA: servicio técnico de celulares Android, notebooks y PC en Padre Catena y Soberanía, Villa del Parque, Santa Fe. Retiro y entrega a domicilio." />
+  <meta name="description" content="Servicell ROMA: servicio técnico de celulares Android, notebooks y PC en Padre Catena y Soberanía, Villa del Parque, Santa Fe. Retiro y entrega sin costo en Santa Fe Capital." />
   <style>
     :root {
-      --bg: #0b1117;
-      --card: #121c26;
-      --card-alt: #162330;
-      --text: #f3f6fa;
-      --muted: #9fb0c3;
+      --bg-dark: #070b0e;
+      --bg-dark-elev: #0e151b;
+      --bg-light: #f6f8fa;
+      --card-dark: #101820;
+      --card-light: #ffffff;
+      --text-dark: #f4f7fa;
+      --text-light: #121820;
+      --muted-dark: #9fb0c2;
+      --muted-light: #5a6877;
       --accent: #a4d936;
-      --accent-dark: #82b31f;
-      --border: #233344;
+      --accent-dark: #88bd1f;
+      --border-dark: #22303d;
+      --border-light: #e2e8f0;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-light); color: var(--text-light); line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Topbar */
-    .topbar { background: #070b0f; border-bottom: 1px solid var(--border); font-size: 0.85rem; padding: 8px 0; color: var(--muted); }
-    .topbar .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .topbar a { color: var(--accent); font-weight: 600; }
+    .topbar {
+      background: #05080b;
+      color: var(--muted-dark);
+      font-size: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .topbar .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .topbar a:hover { color: var(--accent); }
 
     /* Header */
-    header { background: rgba(11, 17, 23, 0.95); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; }
+    header {
+      background: rgba(7, 11, 14, 0.96);
+      color: var(--text-dark);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--border-dark);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); background: #000; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.72rem; color: #fff; text-align: center; line-height: 1.05; }
-    .brand-logo span { color: var(--accent); display: block; font-size: 0.62rem; }
-    .brand-text h1 { font-size: 1.25rem; line-height: 1.1; }
-    .brand-text h1 span { color: var(--accent); }
-    .brand-text p { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; transition: 0.2s; font-size: 0.95rem; }
-    .btn-primary { background: var(--accent); color: #0a1204; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.65rem;
+      color: #fff;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .brand-logo span { color: var(--accent); font-size: 0.56rem; }
+    .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand-title span { color: var(--accent); }
+    .brand-sub { font-size: 0.68rem; color: var(--muted-dark); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    /* Hero */
-    .hero { padding: 56px 0 44px; background: radial-gradient(circle at top right, rgba(164, 217, 54, 0.12), transparent 45%); }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
-    .badge { display: inline-block; background: rgba(164, 217, 54, 0.14); color: var(--accent); border: 1px solid rgba(164, 217, 54, 0.35); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 16px; }
-    .hero h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 16px; }
-    .hero h2 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; max-width: 560px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-    .hero-card .price-highlight { font-size: 2rem; font-weight: 900; color: var(--accent); margin: 8px 0; }
-    .hero-card ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; color: var(--muted); font-size: 0.92rem; }
-    .hero-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; color: #cbd5e1; }
+    .nav-links a:hover { color: var(--accent); }
 
-    /* Sections */
-    section { padding: 48px 0; }
-    .section-title { font-size: 1.75rem; margin-bottom: 8px; }
-    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.18s ease;
+    }
+    .btn-accent { background: var(--accent); color: #0a1204; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-dark-outline {
+      background: #131c24;
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark);
+    }
+    .btn-dark-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Services grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .price-tag { display: inline-block; background: rgba(164, 217, 54, 0.12); color: var(--accent); padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; }
+    /* Hero (Dark) */
+    .hero {
+      background: radial-gradient(circle at 75% 25%, rgba(164, 217, 54, 0.14), transparent 45%), var(--bg-dark);
+      color: var(--text-dark);
+      padding: 52px 0 60px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: start; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(164, 217, 54, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(164, 217, 54, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.15rem); line-height: 1.07; font-weight: 900; margin-bottom: 16px; }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc { color: var(--muted-dark); font-size: 1rem; max-width: 560px; margin-bottom: 18px; }
+    .promo-banner {
+      background: rgba(164, 217, 54, 0.08);
+      border: 1px solid rgba(164, 217, 54, 0.32);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+    .promo-banner strong { color: var(--accent); display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .promo-banner p { color: #dbe7d0; font-size: 0.88rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Notice */
-    .notice { background: #1e1810; border: 1px solid #5c4318; color: #f7d996; border-radius: 12px; padding: 14px 18px; margin-top: 22px; font-size: 0.92rem; }
+    .hero-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .hero-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-dark); }
+    .hero-card-avatar {
+      width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--accent);
+      background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.76rem; color: #fff; flex-shrink: 0;
+    }
+    .hero-card-avatar span { color: var(--accent); font-size: 0.62rem; }
+    .hero-card-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    .hero-card-title { font-size: 1.35rem; font-weight: 800; }
+    .hero-card-sub { font-size: 0.82rem; color: var(--muted-dark); }
 
-    /* Quote Form */
-    .quote-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; max-width: 720px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-    .estimate-bar { background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .estimate-bar strong { color: var(--accent); font-size: 1.15rem; }
-    .iphone-warn { display: none; background: #2d1414; border: 1px solid #7f2929; color: #ffb4b4; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 14px; }
+    .mini-boxes { display: grid; gap: 10px; margin-bottom: 14px; }
+    .mini-box {
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mini-box strong { display: block; font-size: 0.9rem; color: var(--accent); margin-bottom: 2px; }
+    .mini-box span { font-size: 0.82rem; color: var(--muted-dark); }
+    .hero-card-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chip-btn {
+      background: #131c24;
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Map */
-    .map-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: stretch; }
-    iframe { width: 100%; min-height: 290px; border: 1px solid var(--border); border-radius: 14px; }
+    /* Light Sections */
+    .section-light { padding: 64px 0; background: var(--bg-light); }
+    .section-kicker { text-align: center; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #67940f; margin-bottom: 6px; }
+    .section-heading { text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; margin-bottom: 8px; }
+    .section-lead { text-align: center; color: var(--muted-light); max-width: 640px; margin: 0 auto 28px; font-size: 0.96rem; }
+
+    .alert-light {
+      background: #fff9e6;
+      border-left: 4px solid #eab308;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #4b3b09;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .service-card {
+      background: var(--card-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .icon-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(164, 217, 54, 0.18); color: #4d7305;
+      display: flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+    .pill-tag {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; background: #eef6dc; color: #486b06;
+    }
+    .service-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .service-card > p { color: var(--muted-light); font-size: 0.92rem; margin-bottom: 16px; }
+    .service-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; margin-bottom: 20px; }
+    .service-list li::before { content: "✓ "; color: #67940f; font-weight: 900; }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #121820; font-size: 0.92rem; }
+    .card-link:hover { color: #5b850b; }
+
+    /* Steps */
+    .steps-wrap { background: #fff; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); padding: 60px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 14px; padding: 24px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 8px; background: #0b1117; color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .step-card p { color: var(--muted-light); font-size: 0.9rem; }
+
+    /* Cotizador */
+    .quote-shell {
+      background: var(--card-dark);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      box-shadow: 0 20px 40px rgba(7, 11, 14, 0.16);
+    }
+    .quote-aside-box {
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0;
+      font-size: 0.88rem;
+    }
+    .quote-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .quote-row:last-child { border-bottom: none; }
+    .quote-row strong { color: var(--accent); }
+    .gift-note {
+      background: rgba(164, 217, 54, 0.1);
+      border: 1px solid rgba(164, 217, 54, 0.35);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      color: #dcf0b0;
+      margin-top: 10px;
+    }
+
+    .form-step { margin-bottom: 16px; }
+    .form-step label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-dark); margin-bottom: 8px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-btn {
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      color: var(--text-dark);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .choice-btn.active { border-color: var(--accent); background: rgba(164, 217, 54, 0.14); color: var(--accent); }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-dark-elev);
+      color: var(--text-dark);
+      font-size: 0.94rem;
+    }
+    .estimate-box {
+      background: rgba(164, 217, 54, 0.09);
+      border: 1px solid rgba(164, 217, 54, 0.35);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.88rem;
+      color: #e2f3be;
+      margin-bottom: 14px;
+    }
+    .preview-box {
+      background: #090d12;
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--muted-dark);
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+    .iphone-alert {
+      display: none;
+      background: #3a1616;
+      border: 1px solid #993333;
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    /* Location */
+    .location-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 22px; align-items: stretch; }
+    .loc-card {
+      background: var(--card-dark);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .loc-box {
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .loc-box strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    .loc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+    iframe { width: 100%; min-height: 380px; border-radius: 18px; border: 1px solid var(--border-light); }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    summary { font-weight: 700; cursor: pointer; list-style: none; }
+    details p { margin-top: 10px; color: var(--muted-light); font-size: 0.92rem; }
 
     /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    footer {
+      background: var(--bg-dark);
+      color: var(--muted-dark);
+      padding: 40px 0 24px;
+      font-size: 0.86rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border-dark); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; font-size: 0.8rem; }
 
-    @media (max-width: 820px) {
-      .hero-grid, .map-grid { grid-template-columns: 1fr; }
+    /* Floating WA */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      background: var(--accent);
+      color: #0a1204;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .grid-2, .grid-3, .quote-shell, .location-grid, .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -95,204 +392,373 @@
 
   <div class="topbar">
     <div class="container">
-      <div>📍 Padre Catena y Soberanía, Villa del Parque, Santa Fe (978F+CP) • Retiro y entrega en Santa Fe Capital</div>
-      <div><a href="https://wa.me/5493425910905" target="_blank" rel="noopener">WhatsApp: 342 591-0905</a></div>
+      <div>📍 Padre Catena y Soberanía, Villa del Parque, Santa Fe • Retiro y envío sin costo en Santa Fe Capital</div>
+      <div class="topbar-right">
+        <a href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Ver mapa</a>
+        <a href="https://wa.me/5493425910905" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">342 591-0905</a>
+      </div>
     </div>
   </div>
 
   <header>
     <div class="container nav">
-      <div class="brand">
+      <a class="brand" href="#">
         <div class="brand-logo">ROMA<span>Servi-Cell</span></div>
-        <div class="brand-text">
-          <h1>Servicell <span>ROMA</span></h1>
-          <p>Servicio Técnico Android &amp; PC</p>
+        <div>
+          <div class="brand-title">Servicell <span>ROMA</span></div>
+          <div class="brand-sub">Servicio Técnico Android &amp; PC</div>
         </div>
-      </div>
-      <a class="btn btn-primary" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </a>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#cotizador">Presupuesto</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn-accent" href="https://wa.me/5493425910905" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">● Taller en Villa del Parque • Santa Fe</span>
-          <h2>Servicio técnico de celulares <span>Android y PC</span></h2>
-          <p>Reparación rápida, clara y con garantía escrita en Padre Catena y Soberanía. Coordinamos retiro y entrega a domicilio en Santa Fe Capital.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#cotizador">Cotizar reparación</a>
-            <a class="btn btn-outline" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Ver en Google Maps</a>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">● Servicell ROMA • Padre Catena y Soberanía, Villa del Parque</div>
+        <h1>Servicio técnico de celulares <span>Android</span> y PC en Santa Fe</h1>
+        <p class="hero-desc">
+          Diagnóstico claro, precios transparentes y atención directa en <strong>Padre Catena y Soberanía (Villa del Parque)</strong> o con <strong>retiro y envío sin costo en Santa Fe Capital</strong>. <em>(No se realizan trabajos de iPhone).</em>
+        </p>
+        <div class="promo-banner">
+          <strong>Tarifa general de servicio: $50.000</strong>
+          <p>En cambio de módulo el <strong>vidrio protector va de regalo</strong> (repuesto estimado hasta $30.000 según modelo). Retiro y entrega gratis en Santa Fe Capital.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#cotizador">Calcular presupuesto</a>
+          <a class="btn btn-dark-outline" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Escribinos: 342 591-0905</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <div class="hero-card-avatar">ROMA<span>Servi-Cell</span></div>
+          <div>
+            <div class="hero-card-tag">Taller Técnico</div>
+            <div class="hero-card-title">Servicell ROMA</div>
+            <div class="hero-card-sub">Villa del Parque • Santa Fe Capital</div>
           </div>
         </div>
-        <div class="hero-card">
-          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); font-weight:700;">Tarifa general actualizada</div>
-          <div class="price-highlight">$50.000</div>
-          <p style="font-size:0.9rem; color:var(--muted);">Mano de obra / servicio técnico general (repuestos se cotizan aparte según modelo).</p>
-          <ul>
-            <li>En cambio de módulo: vidrio protector de regalo</li>
-            <li>Repuesto de módulo estimado hasta $30.000</li>
-            <li>No realizamos trabajos de iPhone</li>
+        <div class="mini-boxes">
+          <div class="mini-box">
+            <strong>Celulares Android</strong>
+            <span>Cambio de módulos, pines de carga, reseteo de cuentas (FRP) y recuperación de datos.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Notebooks y PC de escritorio</strong>
+            <span>Instalación y actualización de Windows, limpieza de dispositivos y cambio de pasta térmica.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Aclaración importante</strong>
+            <span>No se realizan trabajos ni reparaciones de iPhone.</span>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <a class="chip-btn" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">📍 Padre Catena y Soberanía</a>
+          <a class="chip-btn" href="https://wa.me/5493425910905" target="_blank" rel="noopener">💬 342 591-0905</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="servicios" class="section-light">
+    <div class="container">
+      <div class="section-kicker">Especialidades del taller</div>
+      <h2 class="section-heading">Nuestros Servicios Técnicos</h2>
+      <p class="section-lead">Soluciones rápidas, prolijas y con diagnóstico transparente en <strong>Servicell ROMA</strong>.</p>
+
+      <div class="alert-light">
+        <strong>Aclaración importante:</strong> En <strong>Servicell ROMA</strong> trabajamos exclusivamente con celulares <strong>Android</strong> (Samsung, Motorola, Xiaomi, TCL, LG, etc.) y computadoras/notebooks. <strong>No se realizan trabajos de iPhone.</strong>
+      </div>
+
+      <div class="grid-2">
+        <article class="service-card">
+          <div class="card-top">
+            <div class="icon-badge">📱</div>
+            <span class="pill-tag">Solo Android</span>
+          </div>
+          <h3>Servicio Técnico de Celulares Android</h3>
+          <p>Reparación integral para Samsung, Motorola, Xiaomi, Huawei, LG, TCL y más marcas Android.</p>
+          <ul class="service-list">
+            <li><strong>Cambio de módulos:</strong> Servicio general $50.000 + repuesto (hasta $30.000 aprox.) <strong>con vidrio protector de regalo</strong>.</li>
+            <li><strong>Pines de carga:</strong> Reparación y reemplazo de conectores dañados o flojos.</li>
+            <li><strong>Reseteo de cuentas:</strong> Desbloqueo de cuenta Google (FRP) y restauración de sistema.</li>
+            <li><strong>Recuperación de datos:</strong> Respaldo y rescate de fotos, archivos y contactos.</li>
           </ul>
+          <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Celular Android')">Cotizar reparación de celular Android →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="card-top">
+            <div class="icon-badge">💻</div>
+            <span class="pill-tag" style="background:#e2e8f0; color:#334155;">PC &amp; Notebooks</span>
+          </div>
+          <h3>Servicio Técnico de PC y Notebooks</h3>
+          <p>Mantenimiento preventivo y optimización para que tu computadora rinda rápido y sin recalentamientos.</p>
+          <ul class="service-list">
+            <li><strong>Instalación y actualización de Windows:</strong> Formateo limpio, drivers y programas esenciales.</li>
+            <li><strong>Limpieza de dispositivos:</strong> Remoción interna de polvo y pelusas en coolers y disipadores.</li>
+            <li><strong>Cambio de pasta térmica:</strong> Mejora la disipación de calor y evita apagados o lentitud.</li>
+            <li><strong>Recuperación de datos:</strong> Resguardo de información importante antes o después de fallas.</li>
+          </ul>
+          <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Notebook / PC')">Cotizar servicio para PC o Notebook →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabajamos" class="steps-wrap">
+    <div class="container">
+      <div class="section-kicker">Simple y sin vueltas</div>
+      <h2 class="section-heading">¿Cómo trabajamos en Servicell ROMA?</h2>
+      <p class="section-lead">Retiro y envío <strong>sin costo dentro de Santa Fe Capital</strong>, o atención directa en el taller.</p>
+      <div class="grid-3">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Consultás y cotizás</h3>
+          <p>Usá el cotizador o escribinos por WhatsApp al <strong>342 591-0905</strong> con el modelo de tu celular Android o PC y la falla.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Traés el equipo o lo retiramos</h3>
+          <p>Acercate a <strong>Padre Catena y Soberanía (Villa del Parque)</strong> o coordinamos <strong>retiro y envío sin costo en Santa Fe Capital</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Reparación probada y entrega</h3>
+          <p>Realizamos el trabajo con revisión completa y, en cambios de módulo, te llevás <strong>vidrio protector de regalo</strong>.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="servicios">
-      <div class="container">
-        <h2 class="section-title">Servicios técnicos</h2>
-        <p class="section-sub">Atención en taller (Padre Catena y Soberanía) o retiro a domicilio en Santa Fe Capital.</p>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Cambio de módulos (Android)</h3>
-            <p>Reemplazo de pantalla completa con prueba previa y <strong>vidrio protector de regalo</strong>.</p>
-            <span class="price-tag">Servicio: $50.000 + repuesto (hasta ~$30.000)</span>
+  <section id="cotizador" class="section-light">
+    <div class="container">
+      <div class="section-kicker">Presupuesto transparente</div>
+      <h2 class="section-heading">Cotizá tu reparación en Servicell ROMA</h2>
+      <p class="section-lead">Elegí tu equipo y falla para ver el costo estimado y enviarnos la consulta directa por WhatsApp.</p>
+
+      <div class="quote-shell">
+        <div>
+          <div class="pill">● Referencia de tarifas</div>
+          <h3 style="font-size:1.6rem; margin-bottom:8px;">Presupuesto claro</h3>
+          <p style="color:var(--muted-dark); font-size:0.92rem;">Tarifa general actualizada para atención en taller o con retiro y envío sin costo en Santa Fe Capital.</p>
+
+          <div class="quote-aside-box">
+            <div class="quote-row"><span>Servicio técnico general</span><strong>$50.000 ARS</strong></div>
+            <div class="quote-row"><span>Repuesto módulo (estimado)</span><strong>hasta $30.000 ARS+</strong></div>
+            <div class="quote-row"><span>Retiro y envío (Sta. Fe Cap.)</span><strong>Sin costo</strong></div>
+            <div class="gift-note">
+              <strong>¡Regalo incluido!</strong> Con la reparación de tu módulo el <strong>vidrio protector va de regalo</strong>.
+            </div>
           </div>
-          <div class="card">
-            <h3>Cambio de batería y pin de carga</h3>
-            <p>Solución a problemas de autonomía, carga lenta o conector dañado.</p>
-            <span class="price-tag">Servicio general: $50.000 (+ repuesto si aplica)</span>
-          </div>
-          <div class="card">
-            <h3>Reseteo de cuentas y datos</h3>
-            <p>Desbloqueo FRP, reseteo de equipos Android y recuperación de datos.</p>
-            <span class="price-tag">Servicio general: $50.000</span>
-          </div>
-          <div class="card">
-            <h3>Instalación y actualización de Windows</h3>
-            <p>Formateo, instalación de sistema operativo, drivers y paquete de ofimática.</p>
-            <span class="price-tag">Servicio general: $50.000</span>
-          </div>
-          <div class="card">
-            <h3>Limpieza y pasta térmica</h3>
-            <p>Mantenimiento interno de PC y notebooks para bajar temperatura y mejorar rendimiento.</p>
-            <span class="price-tag">Servicio general: $50.000</span>
-          </div>
-          <div class="card">
-            <h3>Diagnóstico técnico</h3>
-            <p>Revisión general del equipo para detectar fallas de hardware o software.</p>
-            <span class="price-tag">Consultá presupuesto por WhatsApp</span>
+
+          <div style="font-size:0.84rem; color:var(--muted-dark); display:grid; gap:6px;">
+            <div>💬 <strong>342 591-0905</strong></div>
+            <div>📍 <strong>Padre Catena y Soberanía, Villa del Parque</strong></div>
           </div>
         </div>
-        <div class="notice">
-          <strong>Aclaración importante:</strong> En Servicell ROMA realizamos reparaciones exclusivamente en equipos <strong>Android</strong>, notebooks y PC. <strong>No realizamos trabajos de iPhone.</strong>
-        </div>
-      </div>
-    </section>
 
-    <section id="cotizador">
-      <div class="container">
-        <h2 class="section-title">Cotizador rápido</h2>
-        <p class="section-sub">Completá los datos de tu equipo y enviá la consulta armada directo a nuestro WhatsApp.</p>
-        <div class="quote-box">
-          <div id="iphoneWarn" class="iphone-warn">
-            Aviso: En Servicell ROMA no realizamos reparaciones de iPhone. Solo trabajamos equipos Android, notebooks y PC.
+        <div>
+          <div id="iphoneAlert" class="iphone-alert">
+            En Servicell ROMA no realizamos reparaciones de iPhone. Solo trabajamos equipos Android, notebooks y PC.
           </div>
-          <div class="form-grid">
-            <div>
-              <label for="tipo">Tipo de equipo</label>
-              <select id="tipo">
-                <option value="Celular Android">Celular Android</option>
-                <option value="Notebook / PC">Notebook / PC</option>
-              </select>
-            </div>
-            <div>
-              <label for="modelo">Marca y modelo</label>
-              <input id="modelo" type="text" placeholder="Ej: Samsung A14, Moto G52, Lenovo..." />
-            </div>
-            <div>
-              <label for="servicio">Servicio / Falla</label>
-              <select id="servicio">
-                <option value="Cambio de módulo (incluye vidrio protector de regalo)">Cambio de módulo (+ vidrio de regalo)</option>
-                <option value="Pin de carga / Batería">Pin de carga / Batería</option>
-                <option value="Reseteo de cuenta (FRP) / Datos">Reseteo de cuenta (FRP) / Datos</option>
-                <option value="Instalación / actualización de Windows">Instalación / actualización de Windows</option>
-                <option value="Limpieza / cambio de pasta térmica">Limpieza / cambio de pasta térmica</option>
-                <option value="Diagnóstico / otra falla">Diagnóstico / otra falla</option>
-              </select>
-            </div>
-            <div>
-              <label for="modalidad">Entrega</label>
-              <select id="modalidad">
-                <option value="Llevo al taller (Padre Catena y Soberanía)">Llevo al taller (Villa del Parque)</option>
-                <option value="Retiro a domicilio en Santa Fe Capital">Retiro a domicilio (Santa Fe Capital)</option>
-              </select>
+
+          <div class="form-step">
+            <label>1. Tipo de equipo (No se realizan trabajos de iPhone)</label>
+            <div class="choice-grid">
+              <button type="button" class="choice-btn active" id="btnAndroid" onclick="seleccionarTipo('Celular Android')">📱 Celular Android</button>
+              <button type="button" class="choice-btn" id="btnPC" onclick="seleccionarTipo('Notebook / PC')">💻 Notebook / PC</button>
             </div>
           </div>
 
-          <div class="estimate-bar">
-            <span id="estimateLabel">Valor estimado (mano de obra base):</span>
-            <strong id="estimateValue">$50.000 (repuesto aparte)</strong>
+          <div class="form-step">
+            <label for="modeloInput">2. Marca y modelo (ej: Samsung A14, Moto G52, Lenovo)</label>
+            <input id="modeloInput" type="text" placeholder="Escribí la marca y modelo de tu equipo..." oninput="actualizarCotizador()" />
           </div>
 
-          <button class="btn btn-primary" style="width:100%;" onclick="enviarWhatsApp()">Enviar consulta por WhatsApp (342 591-0905)</button>
+          <div class="form-step">
+            <label for="servicioSelect">3. Servicio o falla a consultar</label>
+            <select id="servicioSelect" onchange="actualizarCotizador()">
+              <option value="Cambio de módulo (+ vidrio protector de regalo)">Cambio de módulo (+ vidrio protector de regalo)</option>
+              <option value="Pin de carga / Batería">Pin de carga / Batería</option>
+              <option value="Reseteo de cuenta (FRP) / Datos">Reseteo de cuenta (FRP) / Datos</option>
+              <option value="Instalación / actualización de Windows">Instalación / actualización de Windows</option>
+              <option value="Limpieza / cambio de pasta térmica">Limpieza / cambio de pasta térmica</option>
+              <option value="Diagnóstico / otra falla">Diagnóstico / otra falla</option>
+            </select>
+          </div>
+
+          <div class="form-step">
+            <label>4. ¿Cómo preferís coordinar?</label>
+            <div class="choice-grid">
+              <button type="button" class="choice-btn active" id="btnTaller" onclick="seleccionarEntrega('Taller (Padre Catena y Soberanía)')">🏠 Taller (Villa del Parque)</button>
+              <button type="button" class="choice-btn" id="btnEnvio" onclick="seleccionarEntrega('Retiro y envío sin costo (Santa Fe Capital)')">🛵 Retiro y envío gratis (Sta. Fe Cap.)</button>
+            </div>
+          </div>
+
+          <div class="estimate-box" id="estimateBox"></div>
+          <div class="preview-box" id="previewBox"></div>
+
+          <button type="button" class="btn btn-accent" style="width:100%;" onclick="enviarWhatsApp()">Enviar consulta a Servicell ROMA</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="ubicacion">
-      <div class="container">
-        <h2 class="section-title">Ubicación</h2>
-        <p class="section-sub">Atendemos en Villa del Parque y coordinamos retiros en Santa Fe Capital.</p>
-        <div class="map-grid">
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-            <div>
-              <h3>Servicell ROMA</h3>
-              <p><strong>Dirección:</strong> Padre Catena y Soberanía, Villa del Parque, Santa Fe Capital.</p>
-              <p><strong>Plus Code:</strong> 978F+CP Santa Fe de la Vera Cruz, Santa Fe, Argentina</p>
-              <p><strong>WhatsApp:</strong> 342 591-0905</p>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a class="btn btn-primary" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Abrir en Google Maps</a>
-              <a class="btn btn-outline" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Coordinar turno</a>
-            </div>
+  <section id="ubicacion" class="steps-wrap">
+    <div class="container">
+      <div class="section-kicker">Dónde encontrarnos</div>
+      <h2 class="section-heading">Ubicación de Servicell ROMA</h2>
+      <p class="section-lead">Estamos en <strong>Padre Catena y Soberanía, Barrio Villa del Parque, Santa Fe Capital</strong>. Retiro y envío <strong>sin costo</strong> en Santa Fe Capital.</p>
+
+      <div class="location-grid">
+        <div class="loc-card">
+          <div>
+            <div class="hero-card-tag">Taller Técnico</div>
+            <h3 style="font-size:1.35rem;">Servicell ROMA</h3>
           </div>
-          <iframe
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=978F%2BCP+Santa+Fe+de+la+Vera+Cruz,+Santa+Fe,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed">
-          </iframe>
+          <div class="loc-box">
+            <strong>Dirección:</strong>
+            Padre Catena y Soberanía, Barrio Villa del Parque, Santa Fe Capital, Argentina.
+            <div style="margin-top:6px; color:var(--accent); font-weight:700;">978F+CP Santa Fe de la Vera Cruz, Santa Fe</div>
+          </div>
+          <div class="loc-box">
+            <strong>Retiro y envío sin costo:</strong>
+            ¿No podés acercarte hasta el taller? Coordinamos por WhatsApp y el <strong>retiro y envío son sin costo en Santa Fe Capital</strong>.
+          </div>
+          <div style="font-size:0.88rem; color:var(--muted-dark);">💬 Escribinos: <strong style="color:#fff;">342 591-0905</strong></div>
+          <div class="loc-actions">
+            <a class="btn btn-dark-outline" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Cómo llegar / Maps</a>
+            <a class="btn btn-accent" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Avisar antes de ir</a>
+          </div>
         </div>
+
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=978F%2BCP+Santa+Fe+de+la+Vera+Cruz,+Santa+Fe,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed">
+        </iframe>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section-light">
+    <div class="container">
+      <div class="section-kicker">Dudas frecuentes</div>
+      <h2 class="section-heading">Preguntas Frecuentes</h2>
+      <p class="section-lead">Todo lo que necesitás saber sobre reparaciones, tarifas y envíos en <strong>Servicell ROMA</strong>.</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>¿Cuánto sale el servicio técnico en Servicell ROMA?</summary>
+          <p>La tarifa general de servicio es de <strong>$50.000</strong>. En cambios de módulo el repuesto se cotiza aparte (estimado hasta $30.000 según modelo) e incluye <strong>vidrio protector de regalo</strong>.</p>
+        </details>
+        <details>
+          <summary>¿Realizan reparaciones de iPhone?</summary>
+          <p>No. En Servicell ROMA trabajamos exclusivamente con celulares <strong>Android</strong>, notebooks y PC de escritorio.</p>
+        </details>
+        <details>
+          <summary>¿El retiro y el envío tienen costo?</summary>
+          <p>No: tanto el <strong>retiro</strong> como el <strong>envío son sin costo dentro de Santa Fe Capital</strong>, coordinando previamente por WhatsApp al 342 591-0905.</p>
+        </details>
+        <details>
+          <summary>¿Qué trabajos realizan en computadoras y notebooks?</summary>
+          <p>Instalación y actualización de Windows, drivers y ofimática, limpieza interna de coolers y disipadores, cambio de pasta térmica y recuperación de datos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="container">
-      <p><strong>Servicell ROMA</strong> • Aarón • Padre Catena y Soberanía, Villa del Parque, Santa Fe • WhatsApp: 342 591-0905</p>
-      <p style="margin-top:6px;">No se realizan trabajos de iPhone.</p>
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <div class="brand-logo">ROMA<span>Servi-Cell</span></div>
+            <div class="brand-title">Servicell <span>ROMA</span></div>
+          </div>
+          <p>Servicio técnico de celulares Android, PC y notebooks en Santa Fe Capital. Retiro y envío sin costo en Santa Fe Capital. No se realizan trabajos de iPhone.</p>
+        </div>
+        <div>
+          <strong style="color:#fff; display:block; margin-bottom:8px; font-size:0.78rem; text-transform:uppercase;">Ubicación y cobertura</strong>
+          <p>Padre Catena y Soberanía, Barrio Villa del Parque, Santa Fe Capital.</p>
+          <p style="margin-top:6px;">Retiro y envío sin costo en Santa Fe Capital.</p>
+        </div>
+        <div>
+          <strong style="color:#fff; display:block; margin-bottom:8px; font-size:0.78rem; text-transform:uppercase;">Contacto directo</strong>
+          <p>Consultanos por reparaciones de celulares Android o PC:</p>
+          <a class="btn btn-accent" style="margin-top:10px; padding:8px 14px; font-size:0.85rem;" href="https://wa.me/5493425910905" target="_blank" rel="noopener">342 591-0905</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Servicell ROMA • Padre Catena y Soberanía, Villa del Parque, Santa Fe.</span>
+        <span><a href="#servicios">Servicios</a> · <a href="#cotizador">Cotizador</a> · <a href="#ubicacion">Ubicación</a> · <a href="#preguntas">Preguntas</a></span>
+      </div>
     </div>
   </footer>
 
-  <script>
-    const modeloInput = document.getElementById('modelo');
-    const servicioSelect = document.getElementById('servicio');
-    const iphoneWarn = document.getElementById('iphoneWarn');
-    const estimateValue = document.getElementById('estimateValue');
+  <a class="floating-wa" href="https://wa.me/5493425910905" target="_blank" rel="noopener">💬 WhatsApp: 342 591-0905</a>
 
-    function actualizarEstimacion() {
-      const m = modeloInput.value.toLowerCase();
-      iphoneWarn.style.display = m.includes('iphone') ? 'block' : 'none';
-      if (servicioSelect.value.includes('Cambio de módulo')) {
-        estimateValue.textContent = '$50.000 + repuesto (hasta ~$30.000) • Total aprox. hasta $80.000';
-      } else {
-        estimateValue.textContent = '$50.000 (servicio general)';
-      }
+  <script>
+    let tipoEquipo = 'Celular Android';
+    let modalidadEntrega = 'Taller (Padre Catena y Soberanía)';
+
+    function seleccionarTipo(tipo) {
+      tipoEquipo = tipo;
+      document.getElementById('btnAndroid').classList.toggle('active', tipo === 'Celular Android');
+      document.getElementById('btnPC').classList.toggle('active', tipo === 'Notebook / PC');
+      actualizarCotizador();
     }
 
-    modeloInput.addEventListener('input', actualizarEstimacion);
-    servicioSelect.addEventListener('change', actualizarEstimacion);
-    actualizarEstimacion();
+    function seleccionarEntrega(entrega) {
+      modalidadEntrega = entrega;
+      document.getElementById('btnTaller').classList.toggle('active', entrega.includes('Taller'));
+      document.getElementById('btnEnvio').classList.toggle('active', entrega.includes('Retiro'));
+      actualizarCotizador();
+    }
+
+    function actualizarCotizador() {
+      const modelo = document.getElementById('modeloInput').value.trim();
+      const servicio = document.getElementById('servicioSelect').value;
+      const esIphone = modelo.toLowerCase().includes('iphone');
+      document.getElementById('iphoneAlert').style.display = esIphone ? 'block' : 'none';
+
+      const estimateBox = document.getElementById('estimateBox');
+      if (servicio.includes('Cambio de módulo')) {
+        estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Servicio general $50.000 + repuesto estimado hasta $30.000 (Total aprox. hasta $80.000) con <strong>vidrio protector de regalo</strong>.';
+      } else {
+        estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Tarifa general de servicio <strong>$50.000</strong> (repuestos se cotizan aparte si aplican).';
+      }
+
+      const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
+• Modelo: ${modelo || 'A confirmar'}
+• Servicio: ${servicio}
+• Coordinación: ${modalidadEntrega}`;
+      document.getElementById('previewBox').textContent = 'Vista previa del mensaje para WhatsApp:
+' + texto;
+    }
 
     function enviarWhatsApp() {
-      const tipo = document.getElementById('tipo').value;
-      const modelo = document.getElementById('modelo').value.trim() || 'A confirmar';
-      const servicio = servicioSelect.value;
-      const modalidad = document.getElementById('modalidad').value;
-      const texto = `Hola Servicell ROMA! Quiero consultar presupuesto:\n• Equipo: ${tipo}\n• Modelo: ${modelo}\n• Servicio: ${servicio}\n• Entrega: ${modalidad}`;
+      const modelo = document.getElementById('modeloInput').value.trim() || 'A confirmar';
+      const servicio = document.getElementById('servicioSelect').value;
+      const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
+• Modelo: ${modelo}
+• Servicio: ${servicio}
+• Coordinación: ${modalidadEntrega}`;
       window.open(`https://wa.me/5493425910905?text=${encodeURIComponent(texto)}`, '_blank');
     }
+
+    actualizarCotizador();
   </script>
 </body>
 </html>
