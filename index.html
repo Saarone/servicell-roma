@@ -77,25 +77,13 @@
       padding: 12px 0;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
+    .brand-logo-svg {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: #000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.68rem;
-      color: #fff;
-      line-height: 1.05;
       flex-shrink: 0;
-      padding: 2px;
-      text-align: center;
+      display: block;
     }
-    .brand-logo span { color: var(--accent); font-size: 0.56rem; margin-top: 1px; }
     .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
     .brand-title span { color: var(--accent); }
     .brand-sub { font-size: 0.68rem; color: var(--muted-dark); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -167,12 +155,13 @@
       padding: 22px;
     }
     .hero-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-dark); }
-    .hero-card-avatar {
-      width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--accent);
-      background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.78rem; color: #fff; flex-shrink: 0; padding: 3px; text-align: center;
+    .hero-card-logo-svg {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: block;
     }
-    .hero-card-avatar span { color: var(--accent); font-size: 0.62rem; margin-top: 1px; }
     .hero-card-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
     .hero-card-title { font-size: 1.35rem; font-weight: 800; }
     .hero-card-sub { font-size: 0.82rem; color: var(--muted-dark); }
@@ -307,8 +296,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      user-select: none;
     }
-    .choice-btn.active { border-color: var(--accent); background: rgba(164, 217, 54, 0.14); color: var(--accent); }
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: rgba(164, 217, 54, 0.16);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(164, 217, 54, 0.35);
+    }
     input, select {
       width: 100%;
       padding: 11px 13px;
@@ -449,6 +444,26 @@
     <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
     </symbol>
+    <!-- Logo vectorizado Servicell ROMA (basado en LOGO.jfif) -->
+    <symbol id="logo-roma-svg" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="#050709" stroke="#a4d936" stroke-width="5"/>
+      <!-- Mascota Android vectorizada -->
+      <g fill="#9ed132">
+        <line x1="66" y1="74" x2="57" y2="62" stroke="#9ed132" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="94" y1="76" x2="101" y2="65" stroke="#9ed132" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M63 86 C63 72, 98 72, 98 86 Z"/>
+        <circle cx="74" cy="80" r="2.6" fill="#050709"/>
+        <circle cx="88" cy="80" r="2.6" fill="#050709"/>
+        <path d="M62 90 L99 90 L99 114 L62 114 Z"/>
+        <rect x="49" y="88" width="9" height="20" rx="4.5" transform="rotate(24 53 98)"/>
+        <rect x="70" y="112" width="8" height="10" rx="3"/>
+        <rect x="85" y="112" width="8" height="10" rx="3"/>
+      </g>
+      <!-- Tipografia vectorizada -->
+      <text x="60" y="47" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.5">ROMA</text>
+      <text x="60" y="61" text-anchor="middle" fill="#a4d936" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.2">Servi-Cell</text>
+      <text x="60" y="72" text-anchor="middle" fill="#cbd5e1" font-family="Georgia, serif" font-size="7.2">Servicio técnico</text>
+    </symbol>
   </svg>
 
   <div class="topbar">
@@ -473,7 +488,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <div class="brand-logo">ROMA<span>Servi-Cell</span></div>
+        <svg class="brand-logo-svg" viewBox="0 0 120 120" aria-label="Logo Servicell ROMA"><use href="#logo-roma-svg"/></svg>
         <div>
           <div class="brand-title">Servicell <span>ROMA</span></div>
           <div class="brand-sub">Servicio Técnico Android &amp; PC</div>
@@ -522,7 +537,7 @@
 
       <aside class="hero-card">
         <div class="hero-card-head">
-          <div class="hero-card-avatar">ROMA<span>Servi-Cell</span></div>
+          <svg class="hero-card-logo-svg" viewBox="0 0 120 120" aria-label="Logo Servicell ROMA"><use href="#logo-roma-svg"/></svg>
           <div>
             <div class="hero-card-tag">Taller Técnico</div>
             <div class="hero-card-title">Servicell ROMA</div>
@@ -582,7 +597,7 @@
             <li><span class="check">✓</span><span><strong>Reseteo de cuentas:</strong> Desbloqueo de cuenta Google (FRP) y restauración de sistema.</span></li>
             <li><span class="check">✓</span><span><strong>Recuperación de datos:</strong> Respaldo y rescate de fotos, archivos y contactos.</span></li>
           </ul>
-          <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Celular Android')">Cotizar reparación de celular Android →</a>
+          <a class="card-link" href="#cotizador" data-select-tipo="Celular Android">Cotizar reparación de celular Android →</a>
         </article>
 
         <article class="service-card">
@@ -598,7 +613,7 @@
             <li><span class="check">✓</span><span><strong>Cambio de pasta térmica:</strong> Mejora la disipación de calor y evita apagados o lentitud.</span></li>
             <li><span class="check">✓</span><span><strong>Recuperación de datos:</strong> Resguardo de información importante antes o después de fallas.</span></li>
           </ul>
-          <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Notebook / PC')">Cotizar servicio para PC o Notebook →</a>
+          <a class="card-link" href="#cotizador" data-select-tipo="Notebook / PC">Cotizar servicio para PC o Notebook →</a>
         </article>
       </div>
     </div>
@@ -664,11 +679,11 @@
           <div class="form-step">
             <label>1. Tipo de equipo (No se realizan trabajos de iPhone)</label>
             <div class="choice-grid">
-              <button type="button" class="choice-btn active" id="btnAndroid" onclick="seleccionarTipo('Celular Android')">
+              <button type="button" class="choice-btn active" id="btnAndroid" data-tipo="Celular Android" aria-pressed="true">
                 <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-android"/></svg></span>
                 Celular Android
               </button>
-              <button type="button" class="choice-btn" id="btnPC" onclick="seleccionarTipo('Notebook / PC')">
+              <button type="button" class="choice-btn" id="btnPC" data-tipo="Notebook / PC" aria-pressed="false">
                 <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-pc"/></svg></span>
                 Notebook / PC
               </button>
@@ -677,12 +692,12 @@
 
           <div class="form-step">
             <label for="modeloInput">2. Marca y modelo (ej: Samsung A14, Moto G52, Lenovo)</label>
-            <input id="modeloInput" type="text" placeholder="Escribí la marca y modelo de tu equipo..." oninput="actualizarCotizador()" />
+            <input id="modeloInput" type="text" placeholder="Escribí la marca y modelo de tu equipo..." />
           </div>
 
           <div class="form-step">
             <label for="servicioSelect">3. Servicio o falla a consultar</label>
-            <select id="servicioSelect" onchange="actualizarCotizador()">
+            <select id="servicioSelect">
               <option value="Cambio de módulo (+ vidrio protector de regalo)">Cambio de módulo (+ vidrio protector de regalo)</option>
               <option value="Pin de carga / Batería">Pin de carga / Batería</option>
               <option value="Reseteo de cuenta (FRP) / Datos">Reseteo de cuenta (FRP) / Datos</option>
@@ -695,11 +710,11 @@
           <div class="form-step">
             <label>4. ¿Cómo preferís coordinar?</label>
             <div class="choice-grid">
-              <button type="button" class="choice-btn active" id="btnTaller" onclick="seleccionarEntrega('Taller (Padre Catena y Soberanía)')">
+              <button type="button" class="choice-btn active" id="btnTaller" data-entrega="Taller (Padre Catena y Soberanía)" aria-pressed="true">
                 <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-home"/></svg></span>
                 Taller (Villa del Parque)
               </button>
-              <button type="button" class="choice-btn" id="btnEnvio" onclick="seleccionarEntrega('Retiro y envío sin costo (Santa Fe Capital)')">
+              <button type="button" class="choice-btn" id="btnEnvio" data-entrega="Retiro y envío sin costo (Santa Fe Capital)" aria-pressed="false">
                 <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-truck"/></svg></span>
                 Retiro y envío gratis (Sta. Fe Cap.)
               </button>
@@ -709,7 +724,7 @@
           <div class="estimate-box" id="estimateBox"></div>
           <div class="preview-box" id="previewBox"></div>
 
-          <button type="button" class="btn btn-accent" style="width:100%;" onclick="enviarWhatsApp()">
+          <button type="button" class="btn btn-accent" id="btnEnviarWA" style="width:100%;">
             <span class="ico" style="width:17px;height:17px;"><svg><use href="#icon-wa"/></svg></span>
             Enviar consulta a Servicell ROMA
           </button>
@@ -794,7 +809,7 @@
       <div class="footer-grid">
         <div>
           <div class="brand" style="margin-bottom:10px;">
-            <div class="brand-logo">ROMA<span>Servi-Cell</span></div>
+            <svg class="brand-logo-svg" viewBox="0 0 120 120" aria-label="Logo Servicell ROMA"><use href="#logo-roma-svg"/></svg>
             <div class="brand-title">Servicell <span>ROMA</span></div>
           </div>
           <p>Servicio técnico de celulares Android, PC y notebooks en Santa Fe Capital. Retiro y envío sin costo en Santa Fe Capital. No se realizan trabajos de iPhone.</p>
@@ -826,55 +841,86 @@
   </a>
 
   <script>
-    let tipoEquipo = 'Celular Android';
-    let modalidadEntrega = 'Taller (Padre Catena y Soberanía)';
+    (function () {
+      let tipoEquipo = 'Celular Android';
+      let modalidadEntrega = 'Taller (Padre Catena y Soberanía)';
 
-    function seleccionarTipo(tipo) {
-      tipoEquipo = tipo;
-      document.getElementById('btnAndroid').classList.toggle('active', tipo === 'Celular Android');
-      document.getElementById('btnPC').classList.toggle('active', tipo === 'Notebook / PC');
-      actualizarCotizador();
-    }
-
-    function seleccionarEntrega(entrega) {
-      modalidadEntrega = entrega;
-      document.getElementById('btnTaller').classList.toggle('active', entrega.includes('Taller'));
-      document.getElementById('btnEnvio').classList.toggle('active', entrega.includes('Retiro'));
-      actualizarCotizador();
-    }
-
-    function actualizarCotizador() {
-      const modelo = document.getElementById('modeloInput').value.trim();
-      const servicio = document.getElementById('servicioSelect').value;
-      const esIphone = modelo.toLowerCase().includes('iphone');
-      document.getElementById('iphoneAlert').style.display = esIphone ? 'block' : 'none';
-
+      const btnAndroid = document.getElementById('btnAndroid');
+      const btnPC = document.getElementById('btnPC');
+      const btnTaller = document.getElementById('btnTaller');
+      const btnEnvio = document.getElementById('btnEnvio');
+      const modeloInput = document.getElementById('modeloInput');
+      const servicioSelect = document.getElementById('servicioSelect');
+      const iphoneAlert = document.getElementById('iphoneAlert');
       const estimateBox = document.getElementById('estimateBox');
-      if (servicio.includes('Cambio de módulo')) {
-        estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Servicio general $50.000 + repuesto estimado hasta $30.000 (Total aprox. hasta $80.000) con <strong>vidrio protector de regalo</strong>.';
-      } else {
-        estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Tarifa general de servicio <strong>$50.000</strong> (repuestos se cotizan aparte si aplican).';
+      const previewBox = document.getElementById('previewBox');
+      const btnEnviarWA = document.getElementById('btnEnviarWA');
+
+      function seleccionarTipo(tipo) {
+        tipoEquipo = tipo;
+        const esAndroid = tipo === 'Celular Android';
+        btnAndroid.classList.toggle('active', esAndroid);
+        btnAndroid.setAttribute('aria-pressed', String(esAndroid));
+        btnPC.classList.toggle('active', !esAndroid);
+        btnPC.setAttribute('aria-pressed', String(!esAndroid));
+        actualizarCotizador();
       }
 
-      const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
+      function seleccionarEntrega(entrega) {
+        modalidadEntrega = entrega;
+        const esTaller = entrega.includes('Taller');
+        btnTaller.classList.toggle('active', esTaller);
+        btnTaller.setAttribute('aria-pressed', String(esTaller));
+        btnEnvio.classList.toggle('active', !esTaller);
+        btnEnvio.setAttribute('aria-pressed', String(!esTaller));
+        actualizarCotizador();
+      }
+
+      function actualizarCotizador() {
+        const modelo = modeloInput.value.trim();
+        const servicio = servicioSelect.value;
+        const esIphone = modelo.toLowerCase().includes('iphone');
+        iphoneAlert.style.display = esIphone ? 'block' : 'none';
+
+        if (servicio.includes('Cambio de módulo')) {
+          estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Servicio general $50.000 + repuesto estimado hasta $30.000 (Total aprox. hasta $80.000) con <strong>vidrio protector de regalo</strong>.';
+        } else {
+          estimateBox.innerHTML = '<strong>Estimado orientativo:</strong> Tarifa general de servicio <strong>$50.000</strong> (repuestos se cotizan aparte si aplican).';
+        }
+
+        const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
 • Modelo: ${modelo || 'A confirmar'}
 • Servicio: ${servicio}
 • Coordinación: ${modalidadEntrega}`;
-      document.getElementById('previewBox').textContent = 'Vista previa del mensaje para WhatsApp:
+        previewBox.textContent = 'Vista previa del mensaje para WhatsApp:
 ' + texto;
-    }
+      }
 
-    function enviarWhatsApp() {
-      const modelo = document.getElementById('modeloInput').value.trim() || 'A confirmar';
-      const servicio = document.getElementById('servicioSelect').value;
-      const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
+      function enviarWhatsApp() {
+        const modelo = modeloInput.value.trim() || 'A confirmar';
+        const servicio = servicioSelect.value;
+        const texto = `Hola Servicell ROMA! Quería pedir presupuesto para un ${tipoEquipo}.
 • Modelo: ${modelo}
 • Servicio: ${servicio}
 • Coordinación: ${modalidadEntrega}`;
-      window.open(`https://wa.me/5493425910905?text=${encodeURIComponent(texto)}`, '_blank');
-    }
+        window.open(`https://wa.me/5493425910905?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      }
 
-    actualizarCotizador();
+      btnAndroid.addEventListener('click', () => seleccionarTipo('Celular Android'));
+      btnPC.addEventListener('click', () => seleccionarTipo('Notebook / PC'));
+      btnTaller.addEventListener('click', () => seleccionarEntrega('Taller (Padre Catena y Soberanía)'));
+      btnEnvio.addEventListener('click', () => seleccionarEntrega('Retiro y envío sin costo (Santa Fe Capital)'));
+
+      document.querySelectorAll('[data-select-tipo]').forEach((el) => {
+        el.addEventListener('click', () => seleccionarTipo(el.getAttribute('data-select-tipo')));
+      });
+
+      modeloInput.addEventListener('input', actualizarCotizador);
+      servicioSelect.addEventListener('change', actualizarCotizador);
+      btnEnviarWA.addEventListener('click', enviarWhatsApp);
+
+      actualizarCotizador();
+    })();
   </script>
 </body>
 </html>
