@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Servicell ROMA | Servicio Técnico Android y PC en Santa Fe</title>
-  <meta name="description" content="Servicell ROMA: servicio técnico de celulares Android, notebooks y PC en Padre Catena y Soberanía, Villa del Parque, Santa Fe. Retiro y entrega sin costo en Santa Fe Capital." />
+  <meta name="description" content="Servicell ROMA: servicio técnico de celulares Android, notebooks y PC en Padre Catena y Soberanía, Villa del Parque, Santa Fe. Retiro y envío sin costo en Santa Fe Capital." />
   <style>
     :root {
       --bg-dark: #070b0e;
@@ -29,6 +29,15 @@
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .ico svg { width: 100%; height: 100%; display: block; }
+
     /* Topbar */
     .topbar {
       background: #05080b;
@@ -45,8 +54,10 @@
       padding-top: 7px;
       padding-bottom: 7px;
     }
-    .topbar-right { display: flex; align-items: center; gap: 16px; }
-    .topbar a:hover { color: var(--accent); }
+    .topbar-left { display: inline-flex; align-items: center; gap: 6px; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-right a { display: inline-flex; align-items: center; gap: 5px; }
+    .topbar-right a:hover { color: var(--accent); }
 
     /* Header */
     header {
@@ -67,8 +78,8 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 2px solid var(--accent);
       background: #000;
@@ -77,12 +88,14 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       color: #fff;
       line-height: 1.05;
       flex-shrink: 0;
+      padding: 2px;
+      text-align: center;
     }
-    .brand-logo span { color: var(--accent); font-size: 0.56rem; }
+    .brand-logo span { color: var(--accent); font-size: 0.56rem; margin-top: 1px; }
     .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
     .brand-title span { color: var(--accent); }
     .brand-sub { font-size: 0.68rem; color: var(--muted-dark); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -143,7 +156,7 @@
       margin-bottom: 22px;
       max-width: 560px;
     }
-    .promo-banner strong { color: var(--accent); display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .promo-banner strong { color: var(--accent); display: flex; align-items: center; gap: 7px; font-size: 0.92rem; margin-bottom: 3px; }
     .promo-banner p { color: #dbe7d0; font-size: 0.88rem; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -155,11 +168,11 @@
     }
     .hero-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-dark); }
     .hero-card-avatar {
-      width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--accent);
+      width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--accent);
       background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.76rem; color: #fff; flex-shrink: 0;
+      font-weight: 900; font-size: 0.78rem; color: #fff; flex-shrink: 0; padding: 3px; text-align: center;
     }
-    .hero-card-avatar span { color: var(--accent); font-size: 0.62rem; }
+    .hero-card-avatar span { color: var(--accent); font-size: 0.62rem; margin-top: 1px; }
     .hero-card-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
     .hero-card-title { font-size: 1.35rem; font-weight: 800; }
     .hero-card-sub { font-size: 0.82rem; color: var(--muted-dark); }
@@ -171,8 +184,8 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
-    .mini-box strong { display: block; font-size: 0.9rem; color: var(--accent); margin-bottom: 2px; }
-    .mini-box span { font-size: 0.82rem; color: var(--muted-dark); }
+    .mini-box strong { display: flex; align-items: center; gap: 7px; font-size: 0.9rem; color: var(--accent); margin-bottom: 3px; }
+    .mini-box span { font-size: 0.82rem; color: var(--muted-dark); display: block; }
     .hero-card-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .chip-btn {
       background: #131c24;
@@ -183,6 +196,10 @@
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -200,6 +217,9 @@
       font-size: 0.9rem;
       color: #4b3b09;
       margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
@@ -212,9 +232,9 @@
     }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .icon-badge {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       background: rgba(164, 217, 54, 0.18); color: #4d7305;
-      display: flex; align-items: center; justify-content: center; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
     }
     .pill-tag {
       font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
@@ -223,7 +243,8 @@
     .service-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
     .service-card > p { color: var(--muted-light); font-size: 0.92rem; margin-bottom: 16px; }
     .service-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; margin-bottom: 20px; }
-    .service-list li::before { content: "✓ "; color: #67940f; font-weight: 900; }
+    .service-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .service-list li .check { color: #67940f; font-weight: 900; flex-shrink: 0; }
     .card-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #121820; font-size: 0.92rem; }
     .card-link:hover { color: #5b850b; }
 
@@ -280,9 +301,12 @@
       border-radius: 10px;
       padding: 11px 12px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .choice-btn.active { border-color: var(--accent); background: rgba(164, 217, 54, 0.14); color: var(--accent); }
     input, select {
@@ -342,7 +366,7 @@
       padding: 14px;
       font-size: 0.88rem;
     }
-    .loc-box strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    .loc-box strong { color: var(--accent); display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
     .loc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
     iframe { width: 100%; min-height: 380px; border-radius: 18px; border: 1px solid var(--border-light); }
 
@@ -380,6 +404,9 @@
       padding: 12px 18px;
       border-radius: 999px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     @media (max-width: 900px) {
@@ -390,12 +417,55 @@
 </head>
 <body>
 
+  <!-- SVG Icon Sprite (sin emojis) -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>
+    </symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+    </symbol>
+    <symbol id="icon-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </symbol>
+    <symbol id="icon-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="3" width="12" height="18" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/>
+    </symbol>
+    <symbol id="icon-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+    </symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="6" width="15" height="10" rx="2"/><path d="M16 9h4l3 3v4h-7V9z"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+    </symbol>
+  </svg>
+
   <div class="topbar">
     <div class="container">
-      <div>📍 Padre Catena y Soberanía, Villa del Parque, Santa Fe • Retiro y envío sin costo en Santa Fe Capital</div>
+      <div class="topbar-left">
+        <span class="ico" style="width:14px;height:14px;color:var(--accent);"><svg><use href="#icon-pin"/></svg></span>
+        Padre Catena y Soberanía, Villa del Parque, Santa Fe • Retiro y envío sin costo en Santa Fe Capital
+      </div>
       <div class="topbar-right">
-        <a href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Ver mapa</a>
-        <a href="https://wa.me/5493425910905" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">342 591-0905</a>
+        <a href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">
+          <span class="ico" style="width:14px;height:14px;"><svg><use href="#icon-map"/></svg></span>
+          Ver mapa
+        </a>
+        <a href="https://wa.me/5493425910905" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">
+          <span class="ico" style="width:14px;height:14px;"><svg><use href="#icon-wa"/></svg></span>
+          342 591-0905
+        </a>
       </div>
     </div>
   </div>
@@ -416,7 +486,10 @@
         <a href="#ubicacion">Ubicación</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn btn-accent" href="https://wa.me/5493425910905" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-accent" href="https://wa.me/5493425910905" target="_blank" rel="noopener">
+        <span class="ico" style="width:17px;height:17px;"><svg><use href="#icon-wa"/></svg></span>
+        WhatsApp
+      </a>
     </div>
   </header>
 
@@ -429,12 +502,21 @@
           Diagnóstico claro, precios transparentes y atención directa en <strong>Padre Catena y Soberanía (Villa del Parque)</strong> o con <strong>retiro y envío sin costo en Santa Fe Capital</strong>. <em>(No se realizan trabajos de iPhone).</em>
         </p>
         <div class="promo-banner">
-          <strong>Tarifa general de servicio: $50.000</strong>
-          <p>En cambio de módulo el <strong>vidrio protector va de regalo</strong> (repuesto estimado hasta $30.000 según modelo). Retiro y entrega gratis en Santa Fe Capital.</p>
+          <strong>
+            <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-gift"/></svg></span>
+            Tarifa general de servicio: $50.000
+          </strong>
+          <p>En cambio de módulo el <strong>vidrio protector va de regalo</strong> (repuesto estimado hasta $30.000 según modelo). Retiro y envío sin costo en Santa Fe Capital.</p>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-accent" href="#cotizador">Calcular presupuesto</a>
-          <a class="btn btn-dark-outline" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Escribinos: 342 591-0905</a>
+          <a class="btn btn-accent" href="#cotizador">
+            <span class="ico" style="width:17px;height:17px;"><svg><use href="#icon-android"/></svg></span>
+            Calcular presupuesto
+          </a>
+          <a class="btn btn-dark-outline" href="https://wa.me/5493425910905" target="_blank" rel="noopener">
+            <span class="ico" style="width:17px;height:17px;color:var(--accent);"><svg><use href="#icon-wa"/></svg></span>
+            Escribinos: 342 591-0905
+          </a>
         </div>
       </div>
 
@@ -449,21 +531,27 @@
         </div>
         <div class="mini-boxes">
           <div class="mini-box">
-            <strong>Celulares Android</strong>
+            <strong><span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-android"/></svg></span>Celulares Android</strong>
             <span>Cambio de módulos, pines de carga, reseteo de cuentas (FRP) y recuperación de datos.</span>
           </div>
           <div class="mini-box">
-            <strong>Notebooks y PC de escritorio</strong>
+            <strong><span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-pc"/></svg></span>Notebooks y PC de escritorio</strong>
             <span>Instalación y actualización de Windows, limpieza de dispositivos y cambio de pasta térmica.</span>
           </div>
           <div class="mini-box">
-            <strong>Aclaración importante</strong>
+            <strong><span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-shield"/></svg></span>Aclaración importante</strong>
             <span>No se realizan trabajos ni reparaciones de iPhone.</span>
           </div>
         </div>
         <div class="hero-card-footer">
-          <a class="chip-btn" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">📍 Padre Catena y Soberanía</a>
-          <a class="chip-btn" href="https://wa.me/5493425910905" target="_blank" rel="noopener">💬 342 591-0905</a>
+          <a class="chip-btn" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">
+            <span class="ico" style="width:14px;height:14px;color:var(--accent);"><svg><use href="#icon-pin"/></svg></span>
+            Padre Catena y Soberanía
+          </a>
+          <a class="chip-btn" href="https://wa.me/5493425910905" target="_blank" rel="noopener">
+            <span class="ico" style="width:14px;height:14px;color:var(--accent);"><svg><use href="#icon-wa"/></svg></span>
+            342 591-0905
+          </a>
         </div>
       </aside>
     </div>
@@ -476,38 +564,39 @@
       <p class="section-lead">Soluciones rápidas, prolijas y con diagnóstico transparente en <strong>Servicell ROMA</strong>.</p>
 
       <div class="alert-light">
-        <strong>Aclaración importante:</strong> En <strong>Servicell ROMA</strong> trabajamos exclusivamente con celulares <strong>Android</strong> (Samsung, Motorola, Xiaomi, TCL, LG, etc.) y computadoras/notebooks. <strong>No se realizan trabajos de iPhone.</strong>
+        <span class="ico" style="width:18px;height:18px;color:#b45309;margin-top:2px;"><svg><use href="#icon-info"/></svg></span>
+        <div><strong>Aclaración importante:</strong> En <strong>Servicell ROMA</strong> trabajamos exclusivamente con celulares <strong>Android</strong> (Samsung, Motorola, Xiaomi, TCL, LG, etc.) y computadoras/notebooks. <strong>No se realizan trabajos de iPhone.</strong></div>
       </div>
 
       <div class="grid-2">
         <article class="service-card">
           <div class="card-top">
-            <div class="icon-badge">📱</div>
+            <div class="icon-badge"><span class="ico" style="width:20px;height:20px;"><svg><use href="#icon-android"/></svg></span></div>
             <span class="pill-tag">Solo Android</span>
           </div>
           <h3>Servicio Técnico de Celulares Android</h3>
           <p>Reparación integral para Samsung, Motorola, Xiaomi, Huawei, LG, TCL y más marcas Android.</p>
           <ul class="service-list">
-            <li><strong>Cambio de módulos:</strong> Servicio general $50.000 + repuesto (hasta $30.000 aprox.) <strong>con vidrio protector de regalo</strong>.</li>
-            <li><strong>Pines de carga:</strong> Reparación y reemplazo de conectores dañados o flojos.</li>
-            <li><strong>Reseteo de cuentas:</strong> Desbloqueo de cuenta Google (FRP) y restauración de sistema.</li>
-            <li><strong>Recuperación de datos:</strong> Respaldo y rescate de fotos, archivos y contactos.</li>
+            <li><span class="check">✓</span><span><strong>Cambio de módulos:</strong> Servicio general $50.000 + repuesto (hasta $30.000 aprox.) <strong>con vidrio protector de regalo</strong>.</span></li>
+            <li><span class="check">✓</span><span><strong>Pines de carga:</strong> Reparación y reemplazo de conectores dañados o flojos.</span></li>
+            <li><span class="check">✓</span><span><strong>Reseteo de cuentas:</strong> Desbloqueo de cuenta Google (FRP) y restauración de sistema.</span></li>
+            <li><span class="check">✓</span><span><strong>Recuperación de datos:</strong> Respaldo y rescate de fotos, archivos y contactos.</span></li>
           </ul>
           <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Celular Android')">Cotizar reparación de celular Android →</a>
         </article>
 
         <article class="service-card">
           <div class="card-top">
-            <div class="icon-badge">💻</div>
+            <div class="icon-badge"><span class="ico" style="width:20px;height:20px;"><svg><use href="#icon-pc"/></svg></span></div>
             <span class="pill-tag" style="background:#e2e8f0; color:#334155;">PC &amp; Notebooks</span>
           </div>
           <h3>Servicio Técnico de PC y Notebooks</h3>
           <p>Mantenimiento preventivo y optimización para que tu computadora rinda rápido y sin recalentamientos.</p>
           <ul class="service-list">
-            <li><strong>Instalación y actualización de Windows:</strong> Formateo limpio, drivers y programas esenciales.</li>
-            <li><strong>Limpieza de dispositivos:</strong> Remoción interna de polvo y pelusas en coolers y disipadores.</li>
-            <li><strong>Cambio de pasta térmica:</strong> Mejora la disipación de calor y evita apagados o lentitud.</li>
-            <li><strong>Recuperación de datos:</strong> Resguardo de información importante antes o después de fallas.</li>
+            <li><span class="check">✓</span><span><strong>Instalación y actualización de Windows:</strong> Formateo limpio, drivers y programas esenciales.</span></li>
+            <li><span class="check">✓</span><span><strong>Limpieza de dispositivos:</strong> Remoción interna de polvo y pelusas en coolers y disipadores.</span></li>
+            <li><span class="check">✓</span><span><strong>Cambio de pasta térmica:</strong> Mejora la disipación de calor y evita apagados o lentitud.</span></li>
+            <li><span class="check">✓</span><span><strong>Recuperación de datos:</strong> Resguardo de información importante antes o después de fallas.</span></li>
           </ul>
           <a class="card-link" href="#cotizador" onclick="seleccionarTipo('Notebook / PC')">Cotizar servicio para PC o Notebook →</a>
         </article>
@@ -562,8 +651,8 @@
           </div>
 
           <div style="font-size:0.84rem; color:var(--muted-dark); display:grid; gap:6px;">
-            <div>💬 <strong>342 591-0905</strong></div>
-            <div>📍 <strong>Padre Catena y Soberanía, Villa del Parque</strong></div>
+            <div style="display:flex;align-items:center;gap:6px;"><span class="ico" style="width:15px;height:15px;color:var(--accent);"><svg><use href="#icon-wa"/></svg></span><strong>342 591-0905</strong></div>
+            <div style="display:flex;align-items:center;gap:6px;"><span class="ico" style="width:15px;height:15px;color:var(--accent);"><svg><use href="#icon-pin"/></svg></span><strong>Padre Catena y Soberanía, Villa del Parque</strong></div>
           </div>
         </div>
 
@@ -575,8 +664,14 @@
           <div class="form-step">
             <label>1. Tipo de equipo (No se realizan trabajos de iPhone)</label>
             <div class="choice-grid">
-              <button type="button" class="choice-btn active" id="btnAndroid" onclick="seleccionarTipo('Celular Android')">📱 Celular Android</button>
-              <button type="button" class="choice-btn" id="btnPC" onclick="seleccionarTipo('Notebook / PC')">💻 Notebook / PC</button>
+              <button type="button" class="choice-btn active" id="btnAndroid" onclick="seleccionarTipo('Celular Android')">
+                <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-android"/></svg></span>
+                Celular Android
+              </button>
+              <button type="button" class="choice-btn" id="btnPC" onclick="seleccionarTipo('Notebook / PC')">
+                <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-pc"/></svg></span>
+                Notebook / PC
+              </button>
             </div>
           </div>
 
@@ -600,15 +695,24 @@
           <div class="form-step">
             <label>4. ¿Cómo preferís coordinar?</label>
             <div class="choice-grid">
-              <button type="button" class="choice-btn active" id="btnTaller" onclick="seleccionarEntrega('Taller (Padre Catena y Soberanía)')">🏠 Taller (Villa del Parque)</button>
-              <button type="button" class="choice-btn" id="btnEnvio" onclick="seleccionarEntrega('Retiro y envío sin costo (Santa Fe Capital)')">🛵 Retiro y envío gratis (Sta. Fe Cap.)</button>
+              <button type="button" class="choice-btn active" id="btnTaller" onclick="seleccionarEntrega('Taller (Padre Catena y Soberanía)')">
+                <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-home"/></svg></span>
+                Taller (Villa del Parque)
+              </button>
+              <button type="button" class="choice-btn" id="btnEnvio" onclick="seleccionarEntrega('Retiro y envío sin costo (Santa Fe Capital)')">
+                <span class="ico" style="width:16px;height:16px;"><svg><use href="#icon-truck"/></svg></span>
+                Retiro y envío gratis (Sta. Fe Cap.)
+              </button>
             </div>
           </div>
 
           <div class="estimate-box" id="estimateBox"></div>
           <div class="preview-box" id="previewBox"></div>
 
-          <button type="button" class="btn btn-accent" style="width:100%;" onclick="enviarWhatsApp()">Enviar consulta a Servicell ROMA</button>
+          <button type="button" class="btn btn-accent" style="width:100%;" onclick="enviarWhatsApp()">
+            <span class="ico" style="width:17px;height:17px;"><svg><use href="#icon-wa"/></svg></span>
+            Enviar consulta a Servicell ROMA
+          </button>
         </div>
       </div>
     </div>
@@ -627,17 +731,23 @@
             <h3 style="font-size:1.35rem;">Servicell ROMA</h3>
           </div>
           <div class="loc-box">
-            <strong>Dirección:</strong>
+            <strong><span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-pin"/></svg></span>Dirección:</strong>
             Padre Catena y Soberanía, Barrio Villa del Parque, Santa Fe Capital, Argentina.
             <div style="margin-top:6px; color:var(--accent); font-weight:700;">978F+CP Santa Fe de la Vera Cruz, Santa Fe</div>
           </div>
           <div class="loc-box">
-            <strong>Retiro y envío sin costo:</strong>
+            <strong><span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-truck"/></svg></span>Retiro y envío sin costo:</strong>
             ¿No podés acercarte hasta el taller? Coordinamos por WhatsApp y el <strong>retiro y envío son sin costo en Santa Fe Capital</strong>.
           </div>
-          <div style="font-size:0.88rem; color:var(--muted-dark);">💬 Escribinos: <strong style="color:#fff;">342 591-0905</strong></div>
+          <div style="font-size:0.88rem; color:var(--muted-dark); display:flex; align-items:center; gap:6px;">
+            <span class="ico" style="width:15px;height:15px;color:var(--accent);"><svg><use href="#icon-wa"/></svg></span>
+            Escribinos: <strong style="color:#fff;">342 591-0905</strong>
+          </div>
           <div class="loc-actions">
-            <a class="btn btn-dark-outline" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">Cómo llegar / Maps</a>
+            <a class="btn btn-dark-outline" href="https://maps.app.goo.gl/zb5J6KpnmCyHKeh16" target="_blank" rel="noopener">
+              <span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-map"/></svg></span>
+              Cómo llegar / Maps
+            </a>
             <a class="btn btn-accent" href="https://wa.me/5493425910905" target="_blank" rel="noopener">Avisar antes de ir</a>
           </div>
         </div>
@@ -697,7 +807,10 @@
         <div>
           <strong style="color:#fff; display:block; margin-bottom:8px; font-size:0.78rem; text-transform:uppercase;">Contacto directo</strong>
           <p>Consultanos por reparaciones de celulares Android o PC:</p>
-          <a class="btn btn-accent" style="margin-top:10px; padding:8px 14px; font-size:0.85rem;" href="https://wa.me/5493425910905" target="_blank" rel="noopener">342 591-0905</a>
+          <a class="btn btn-accent" style="margin-top:10px; padding:8px 14px; font-size:0.85rem;" href="https://wa.me/5493425910905" target="_blank" rel="noopener">
+            <span class="ico" style="width:15px;height:15px;"><svg><use href="#icon-wa"/></svg></span>
+            342 591-0905
+          </a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -707,7 +820,10 @@
     </div>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/5493425910905" target="_blank" rel="noopener">💬 WhatsApp: 342 591-0905</a>
+  <a class="floating-wa" href="https://wa.me/5493425910905" target="_blank" rel="noopener">
+    <span class="ico" style="width:17px;height:17px;"><svg><use href="#icon-wa"/></svg></span>
+    WhatsApp: 342 591-0905
+  </a>
 
   <script>
     let tipoEquipo = 'Celular Android';
